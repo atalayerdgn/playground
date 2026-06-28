@@ -1,0 +1,35 @@
+# Deployment template pushed to your public GitHub repo at the root.
+# Argo CD reads this and applies it in the `dev` namespace.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wil-playground
+  namespace: dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wil-playground
+  template:
+    metadata:
+      labels:
+        app: wil-playground
+    spec:
+      containers:
+        - name: wil-playground
+          image: wil42/playground:v1   # change to v2 to test Argo CD sync
+          ports:
+            - containerPort: 8888
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: wil-playground
+  namespace: dev
+spec:
+  type: ClusterIP
+  selector:
+    app: wil-playground
+  ports:
+    - port: 8888
+      targetPort: 8888
